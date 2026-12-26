@@ -13,7 +13,7 @@
 <footer>KLIK! &nbsp; / &nbsp; PHOTOBOX</footer></main>
 <dialog id=panel><div class=row><h2>Antrean photobox</h2><button style="flex:none" id=closeBtn>Keluar ×</button></div><label>Malam mulai<select id=adminDay></select></label><input id=pin type=password placeholder="Kata sandi penjaga"><button class=cta id=login>Buka spreadsheet</button><p id=msg></p><div style="overflow:auto"><table id=sheet></table></div></dialog>
 <script>
-const URL_API=''
+const URL_API='https://script.google.com/macros/s/AKfycbwgEE-iekr285f2dk04J_aapS8wDHvCFsG0CYd1n60yeYMfUlH9mtSm5jge7jxY91xfzQ/exec'
 function iso(ms){return new Date(ms+25200000).toISOString().slice(0,10)}
 function night(){return iso(Date.now()-7200000)}
 function stamp(d,i){return Date.parse(d+'T18:00:00+07:00')+i*300000}
