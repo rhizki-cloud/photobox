@@ -2,6 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#191917;font:15px Arial,sans-serif;--blue:#2946d9}main{max-width:970px;margin:auto;padding:20px}nav,.row,header{display:flex;align-items:center;justify-content:space-between;gap:12px}strong{font:bold 32px Arial;letter-spacing:-2px}strong i{color:var(--blue)}button,select,input,a{font:inherit;border-radius:10px;color:inherit;background:white;border:1px solid #d6d5cf;padding:13px;min-width:0}button,a,select{cursor:pointer;font-weight:600}button:hover:enabled,a:hover{border-color:var(--blue)}nav button{background:none;border-color:#aaa;border-radius:30px;font-size:13px;padding:10px 16px}header{margin:28px 0;background:var(--blue);border-radius:22px;color:white;padding:28px 5%;overflow:hidden}h1{font-size:clamp(30px,5vw,56px);letter-spacing:-.055em;line-height:1;margin:12px 0}small,.tag{font:bold 11px monospace;letter-spacing:1.4px}.tag{color:#ffeb79}svg{width:29%;flex-shrink:0}section,dialog{background:white;border:1px solid #dddcd4;border-radius:20px;padding:24px}form{display:grid;grid-template-columns: .91fr 1.25fr;gap:18px}h2{font-size:20px;letter-spacing:-.7px;margin:0 0 20px}label{display:block;font-size:14px;font-weight:bold;margin-top:20px}input,select{display:block;width:100%;margin-top:8px;font-size:16px;font-weight:400}label+ h2{margin-top:30px}.row>*{flex:1}.booth{padding:18px 5px;font-size:18px}.on{background:#edf0ff;color:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 1px}#hours{display:flex;gap:7px;overflow:auto;padding:12px 0}#hours button{flex:1;padding:10px 8px}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}#grid button{padding:12px 2px}button:disabled{background:#f2f2f2;color:#aaa;text-decoration:line-through;cursor:default}.cta,#grid .on,#hours .on{background:var(--blue);color:white;border-color:transparent}.cta{width:100%;margin-top:16px;padding:15px}p,footer{font-size:13px;line-height:1.5;color:#636360}footer{text-align:center;margin:24px}dialog{width:min(94%,860px)}dialog::backdrop{background:#12152a99}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:15px 8px;border-bottom:1px solid #ddd;text-align:left}a{background:#cef5d9;color:#145930;padding:7px;text-decoration:none}#warning{background:#ffea81;padding:10px;text-align:center;font-size:13px}#err,#msg{color:#a23016}#ticket{text-align:center;border:2px dashed var(--blue)}[hidden]{display:none!important}
 @media(max-width:700px){main{padding:14px}form{display:block}section{margin-bottom:14px;padding:18px}header{margin:18px 0;padding:22px 16px}header div{font-size:12px}.tag{font-size:9px}#hours{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}#hours button{padding:10px 0;font-size:13px}svg{width:26%}dialog{padding:15px}}
+.danger{background:#fff1f0;color:#ac2019;border-color:#f4c3be;padding:10px}.danger:hover:enabled{border-color:#ac2019}#confirmBox{max-width:420px}#who{overflow-wrap:anywhere;line-height:1.5}#yesCancel{background:#b32118;color:white}#msg{color:#314151}#sheet td{padding:14px 5px}#sheet a{display:inline-block;padding:10px}
+@media(max-width:680px){#sheet,#sheet tbody{display:block}#sheet tr:first-child{display:none}#sheet tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #ddd;padding:14px 0}#sheet td{border:0;padding:0;white-space:normal;overflow-wrap:anywhere}#sheet td:nth-child(4){grid-row:1;grid-column:1/-1;font-weight:bold;font-size:17px}#sheet td:nth-child(3){grid-row:2;grid-column:1;color:var(--blue);font-weight:bold}#sheet td:nth-child(5){grid-row:2;grid-column:2}#sheet td:nth-child(even){text-align:right}#sheet td:nth-child(4){text-align:left}#sheet a,#sheet button{width:100%;text-align:center}}
 </style>
 <div id=warning hidden></div><main><nav><strong><i>✳</i> KLIK!</strong><button id=staff>♙ &nbsp; Akses penjaga</button></nav>
 <header><div><span class=tag>WAITING LIST / PHOTOBOX</span><h1>Pilih sesi fotomu.</h1>18.00 – 02.00 WIB &nbsp; • &nbsp; 5 menit per sesi</div>
@@ -11,7 +13,8 @@
 <h2>02 &nbsp; Jenis photobox</h2><div class=row id=types></div></section>
 <section><h2>03 &nbsp; Jadwal foto</h2><label>Malam mulai<select id=day></select></label><div id=hours></div><b id=actual></b><div id=grid></div><p>Jam dicoret sudah lewat atau terisi. Semua waktu dalam WIB.</p><div id=summary></div><div id=err role=alert></div><button class=cta id=send>Daftar waiting list →</button></section></form>
 <footer>KLIK! &nbsp; / &nbsp; PHOTOBOX</footer></main>
-<dialog id=panel><div class=row><h2>Antrean photobox</h2><button style="flex:none" id=closeBtn>Keluar ×</button></div><label>Malam mulai<select id=adminDay></select></label><input id=pin type=password placeholder="Kata sandi penjaga"><button class=cta id=login>Buka spreadsheet</button><p id=msg></p><div style="overflow:auto"><table id=sheet></table></div></dialog>
+<dialog id=panel><div class=row><h2>Antrean photobox</h2><button style="flex:none" id=closeBtn>Keluar ×</button></div><label>Malam mulai<select id=adminDay></select></label><input id=pin type=password placeholder="Kata sandi penjaga"><button class=cta id=login>Buka spreadsheet</button><p id=msg role=status></p><div style="overflow:auto"><table id=sheet></table></div></dialog>
+<dialog id=confirmBox aria-labelledby=cancelTitle><h2 id=cancelTitle>Batalkan sesi ini?</h2><div id=who></div><p>Pastikan pelanggan sudah mengonfirmasi pembatalan. Sesi akan keluar dari antrean dan slot yang belum lewat bisa dipesan kembali.</p><div class=row><button id=noCancel autofocus>Kembali</button><button class=danger id=yesCancel>Ya, batalkan</button></div></dialog>
 <script>
 const URL_API='https://script.google.com/macros/s/AKfycbwgEE-iekr285f2dk04J_aapS8wDHvCFsG0CYd1n60yeYMfUlH9mtSm5jge7jxY91xfzQ/exec'
 function iso(ms){return new Date(ms+25200000).toISOString().slice(0,10)}
@@ -24,7 +27,7 @@ function make(p,rows){
  if(!['Koran','XLL'].includes(p.b)||!Number.isInteger(p.i)||p.i<0||p.i>=96||stamp(p.d,p.i)<=Date.now())throw Error('Jam sudah lewat atau tidak valid.')
  if(rows.some(r=>r[1]===p.b&&Number(r[2])===p.i))throw Error('Slot sudah diambil. Silakan pilih jam lain.')
  let date=iso(stamp(p.d,p.i)),t=time(p.i)
- return [p.d,p.b,String(p.i),date,t,n,hp,'https://wa.me/'+hp+'?text='+encodeURIComponent('Halo '+n+'! Sesi Photobox '+p.b+' kamu pada '+date+' pukul '+t+' WIB akan segera dimulai. Silakan menuju photobox. Terima kasih!')]
+ return [p.d,p.b,String(p.i),date,t,n,hp,'https://wa.me/'+hp+'?text='+encodeURIComponent('Halo '+n+'! Sesi Photobox '+p.b+' kamu pada '+date+' pukul '+t+' WIB akan segera dimulai. Silakan menuju photobox.\n\nJika ingin membatalkan sesi, silakan balas pesan ini untuk konfirmasi ke nomor ini. Terima kasih!')]
 }
 const $=id=>document.getElementById(id),demo=false
 let booth='Koran',hour=0,slot=null,busy=[],ready=false,seq=0,saving=false
@@ -68,26 +71,56 @@ $('booking').onsubmit=async e=>{
  }catch(e){saving=false;$('booking').inert=false;$('send').textContent='Daftar waiting list →';refresh(e.message)}
 }
 let req=0
+function askCancel(r){
+ const box=$('confirmBox')
+ $('who').textContent=r[5]+' • '+r[6]+' — '+r[1]+', '+dateLabel(r[3])+' pukul '+r[4]+' WIB'
+ $('noCancel').onclick=()=>box.close()
+ const current=req
+ $('yesCancel').onclick=async()=>{
+  box.close()
+  if(req!==current||!$('panel').open)return
+  const id=++req
+  $('msg').textContent='Memproses pembatalan…'
+  $('sheet').inert=true
+  $('login').disabled=$('adminDay').disabled=true
+  try{
+   const result=await api('cancel',r[0],{id:r[8],b:r[1],i:Number(r[2]),pass:$('pin').value})
+   if(!result.cancelled)throw Error('Perbarui antrean untuk memeriksa status.')
+   if($('day').value===r[0])refresh()
+   if(id!==req)return
+   await loadRows('Sesi '+r[5]+' pukul '+r[4]+' dibatalkan. ')
+  }catch(e){if(id===req)$('msg').textContent=e.message+' Perbarui antrean sebelum mencoba lagi.'}
+  finally{enablePanel()}
+ }
+ box.showModal()
+}
+function enablePanel(){$('sheet').inert=false;$('login').disabled=$('adminDay').disabled=false}
+
 function clearTable(){req++;$('sheet').replaceChildren();$('msg').textContent='';$('login').textContent='Buka spreadsheet'}
 $('staff').onclick=()=>{$('adminDay').value=$('day').value;$('panel').showModal()}
 $('closeBtn').onclick=()=>$('panel').close()
-$('panel').onclose=()=>{clearTable();$('pin').value='';$('pin').hidden=false}
+$('panel').onclose=()=>{enablePanel();clearTable();$('pin').value='';$('pin').hidden=false}
 $('adminDay').onchange=()=>{clearTable();if($('pin').hidden)$('login').click()}
 $('pin').onkeydown=e=>{if(e.key==='Enter')$('login').click()}
-$('login').onclick=async()=>{
+$('login').onclick=()=>loadRows()
+async function loadRows(note=''){
  clearTable();let id=req;$('msg').textContent='Memuat…'
  try{
  let rows=await api('admin',$('adminDay').value,{pass:$('pin').value})
  if(id!==req)return
- $('pin').hidden=true;$('login').textContent='Perbarui antrean';$('msg').textContent=rows.length+' sesi terdaftar'
+ $('pin').hidden=true;$('login').textContent='Perbarui antrean';$('msg').textContent=note+rows.length+' sesi aktif'
  let tr=$('sheet').insertRow()
- for(let h of ['Tanggal','WIB','Booth','Nama','No. HP','Hubungi'])tr.insertCell().textContent=h
+ for(let h of ['Tanggal','WIB','Booth','Nama','No. HP','Hubungi','Tindakan'])tr.insertCell().textContent=h
  for(let r of rows.sort((a,b)=>a[2]-b[2])){
  let tr=$('sheet').insertRow()
  for(let j of [3,4,1,5,6])tr.insertCell().textContent=r[j]
  let a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.textContent='WhatsApp ↗'
- a.href='https://wa.me/'+r[6].replace(/\D/g,'')+'?text='+encodeURIComponent('Halo '+r[5]+'! Sesi Photobox '+r[1]+' kamu pada '+r[3]+' pukul '+r[4]+' WIB akan segera dimulai. Silakan menuju photobox. Terima kasih!')
+ a.href='https://wa.me/'+r[6].replace(/\D/g,'')+'?text='+encodeURIComponent('Halo '+r[5]+'! Sesi Photobox '+r[1]+' kamu pada '+r[3]+' pukul '+r[4]+' WIB akan segera dimulai. Silakan menuju photobox.\n\nJika ingin membatalkan sesi, silakan balas pesan ini untuk konfirmasi ke nomor ini. Terima kasih!')
  tr.insertCell().append(a)
+ const cancel=document.createElement('button')
+ cancel.type='button';cancel.className='danger';cancel.textContent='Batalkan'
+ cancel.disabled=!r[8];cancel.onclick=()=>askCancel(r)
+ tr.insertCell().append(cancel)
  }
  }catch(e){if(id===req){$('msg').textContent=e.message;$('pin').hidden=false}}
 }
